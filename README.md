@@ -104,7 +104,10 @@ To build the Sepolia website for static hosting, run `npm --prefix frontend run 
 | --- | --- |
 | [CertificateRegistry.sol](contracts/CertificateRegistry.sol) | Registry state, issuer permissions, events and functions |
 | [CertificateRegistry.t.sol](contracts/CertificateRegistry.t.sol) | Solidity unit tests |
-| [main.jsx](frontend/src/main.jsx) | React portal, PDF hashing, network selection and wallet integration |
+| [main.jsx](frontend/src/main.jsx) | Starts React and renders the App component |
+| [App.jsx](frontend/src/App.jsx) | Displays the portal and handles certificate selection, button clicks and status messages |
+| [wallet.js](frontend/src/wallet.js) | Requests MetaMask account access, checks the selected network and gets the signer for issuer transactions |
+| [registry.js](frontend/src/registry.js) | Connects to the registry, hashes PDFs, reads certificate status and submits registration or revocation transactions |
 | [deploy-local.ts](scripts/deploy-local.ts) | Deploys or reuses a registry on the running local node |
 | [CertificateRegistry.ts](ignition/modules/CertificateRegistry.ts) | Hardhat Ignition deployment module |
 | [demo-registry.ts](scripts/demo-registry.ts) | Standalone local demonstration |
