@@ -14,8 +14,8 @@ try {
   const saved = JSON.parse(await readFile(file, "utf8"));
   const receipt = await client.getTransactionReceipt({ hash: saved.deployment });
   if (receipt.contractAddress?.toLowerCase() === saved.address.toLowerCase() &&
-      await client.getCode({ address: saved.address }) &&
-      saved.bytecode === artifact.bytecode) registry = saved;
+    await client.getCode({ address: saved.address }) &&
+    saved.bytecode === artifact.bytecode) registry = saved;
 } catch { /* First deployment or a restarted local node. */ }
 if (!registry) {
   const { contract, deploymentTransaction } = await viem.sendDeploymentTransaction("CertificateRegistry");

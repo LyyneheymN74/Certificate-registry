@@ -7,7 +7,7 @@ export async function getWalletSigner(wallet, requestConnection) {
   }
 
   if (requestConnection) {
-    await wallet.request({ method: "eth_requestAccounts" });
+    await wallet.request({ method: "eth_requestAccounts" }); // connect MetaMask asks to access the account
 
     const hexChainId = "0x" + chainId.toString(16);
 

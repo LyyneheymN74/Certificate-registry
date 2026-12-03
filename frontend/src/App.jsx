@@ -36,11 +36,13 @@ export default function App() {
       const contract = await openRegistry();
 
       if (action === "verify") {
+        // anyone can check a PDF. Only its fingerprint goes to the registry
         const hash = await fingerprintPdf(file);
         setStatus(await getCertificateStatus(contract, hash));
         return;
       }
 
+      // ethers.js requests a signed transaction
       const signer = await getWalletSigner(wallet, action === "connect");
       const who = await signer.getAddress();
       const centre = await getIssuer(contract);
@@ -64,6 +66,7 @@ export default function App() {
       setTxHash(tx.hash);
       setMessage("Transaction pending…");
 
+      // pending hash, then refresh the status once Sepolia confirms the transaction.
       const receipt = await tx.wait();
       confirmed = true;
 
@@ -91,6 +94,7 @@ export default function App() {
     <section><h2>Issuer controls</h2><p>Register a new certificate or revoke an active record.</p>
       <button disabled={busy} onClick={() => act("connect")}>Connect MetaMask</button>
       {account && <small>Connected account: {account}</small>}
+      {/* Demo: React shows these buttons when the connected address matches the issuer. */}
       {account && account.toLowerCase() === issuer.toLowerCase() && <div><button disabled={!file || busy} onClick={() => act("registerCertificate")}>Register PDF</button>
         <button disabled={!file || busy} onClick={() => { if (window.confirm("Permanently revoke the certificate for " + file.name + "?")) act("revokeCertificate"); }}>Revoke PDF</button></div>}</section>
     

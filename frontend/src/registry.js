@@ -49,6 +49,7 @@ export async function getCertificateStatus(contract, hash, blockNumber) {
 }
 
 export function submitCertificateTransaction(contract, signer, action, hash) {
-  const writer = contract.connect(signer);
+  const writer = contract.connect(signer); // button selects registerCertificate or revokeCertificate. MetaMask asks the issuer to sign.
+  
   return writer[action](hash);
 }
