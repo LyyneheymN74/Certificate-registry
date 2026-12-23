@@ -15,7 +15,7 @@ const abi = [
 
 async function localConfig() {
   const response = await fetch("/registry.json", { cache: "no-store" });
-  if (!response.ok || !response.headers.get("content-type")?.includes("json")) throw Error("Deploy the registry to the local node first.");
+  if (!response.ok || !response.headers.get("content-type")?.includes("json")) throw new Error("Deploy the registry to the local node first.");
   return response.json();
 }
 
@@ -24,11 +24,11 @@ export async function openRegistry() {
     ? { address: import.meta.env.VITE_SEPOLIA_REGISTRY_ADDRESS, abi, chainId }
     : await localConfig();
 
-  if (!config.address) throw Error("Set the deployed registry address and restart the portal.");
+  if (!config.address) throw new Error("Set the deployed registry address and restart the portal.");
   const provider = new JsonRpcProvider(rpc, undefined, { batchMaxCount: 1 });
 
   if (Number((await provider.getNetwork()).chainId) !== chainId || config.chainId !== chainId ||
-    await provider.getCode(config.address) === "0x") throw Error("Check the selected network and registry deployment.");
+    await provider.getCode(config.address) === "0x") throw new Error("Check the selected network and registry deployment.");
   return new Contract(config.address, config.abi, provider);
 }
 
@@ -49,7 +49,7 @@ export async function getCertificateStatus(contract, hash, blockNumber) {
 }
 
 export function submitCertificateTransaction(contract, signer, action, hash) {
-  const writer = contract.connect(signer); // button selects registerCertificate or revokeCertificate. MetaMask asks the issuer to sign.
+  const writer = contract.connect(signer); // attaches the wallet signer to the contract
   
-  return writer[action](hash);
+  return writer[action](hash); // trigger transaction
 }

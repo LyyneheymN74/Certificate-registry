@@ -36,7 +36,7 @@ export default function App() {
       const contract = await openRegistry();
 
       if (action === "verify") {
-        // anyone can check a PDF. Only its fingerprint goes to the registry
+        // compute pdf fingerprint
         const hash = await fingerprintPdf(file);
         setStatus(await getCertificateStatus(contract, hash));
         return;
@@ -51,7 +51,7 @@ export default function App() {
       setIssuer(centre);
 
       if (who.toLowerCase() !== centre.toLowerCase()) {
-        throw Error("Select the issuer account in MetaMask.");
+        throw new Error("Select the issuer account in MetaMask.");
       }
 
       if (action === "connect") {
@@ -66,7 +66,7 @@ export default function App() {
       setTxHash(tx.hash);
       setMessage("Transaction pending…");
 
-      // pending hash, then refresh the status once Sepolia confirms the transaction.
+      // pending hash, then refresh the status once Sepolia confirms the transaction
       const receipt = await tx.wait();
       confirmed = true;
 

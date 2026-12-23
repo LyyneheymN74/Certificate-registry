@@ -3,7 +3,7 @@ import { chainId, networkName, rpc } from "./registry.js";
 
 export async function getWalletSigner(wallet, requestConnection) {
   if (!wallet) {
-    throw Error("Open this page in a browser with MetaMask installed.");
+    throw new Error("Open this page in a browser with MetaMask installed.");
   }
 
   if (requestConnection) {
@@ -34,7 +34,7 @@ export async function getWalletSigner(wallet, requestConnection) {
   const browser = new BrowserProvider(wallet);
 
   if ((await browser.getNetwork()).chainId !== BigInt(chainId)) {
-    throw Error("Select " + networkName + " in MetaMask.");
+    throw new Error("Select " + networkName + " in MetaMask.");
   }
 
   return browser.getSigner();
